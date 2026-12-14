@@ -25,7 +25,7 @@ private:
     std::vector<Transition> transitions;
 
 
-    // Найти переход по имени
+    // ГЌГ Г©ГІГЁ ГЇГҐГ°ГҐГµГ®Г¤ ГЇГ® ГЁГ¬ГҐГ­ГЁ
     auto findTransition(const std::string& name)
     {
         return std::find_if(
@@ -51,9 +51,27 @@ private:
     }
 
 
+    // Validate transition positions and arc weights
+    void validateArcs(const Marking& arcs) const
+    {
+        for (const auto& [place, weight] : arcs)
+        {
+            if (!marking.contains(place))
+                throw std::runtime_error(
+                    "Place not found in transition: " + place
+                );
+
+            if (weight <= 0)
+                throw std::runtime_error(
+                    "Arc weight must be positive: " + place
+                );
+        }
+    }
+
+
 public:
 
-    // Добавить позицию
+    // Г„Г®ГЎГ ГўГЁГІГј ГЇГ®Г§ГЁГ¶ГЁГѕ
     void addPlace(const std::string& name, int tokens = 0)
     {
         if (marking.contains(name))
@@ -70,7 +88,7 @@ public:
     }
 
 
-    // Добавить переход
+    // Г„Г®ГЎГ ГўГЁГІГј ГЇГҐГ°ГҐГµГ®Г¤
     void addTransition(
         const std::string& name,
         const Marking& input,
@@ -81,11 +99,14 @@ public:
                 "Transition already exists: " + name
             );
 
+        validateArcs(input);
+        validateArcs(output);
+
         transitions.push_back({ name, input, output });
     }
 
 
-    // Может ли переход сработать?
+    // ГЊГ®Г¦ГҐГІ Г«ГЁ ГЇГҐГ°ГҐГµГ®Г¤ Г±Г°Г ГЎГ®ГІГ ГІГј?
     bool canFire(const std::string& name) const
     {
         const auto it = findTransition(name);
@@ -107,7 +128,7 @@ public:
     }
 
 
-    // Сработать переходом
+    // Г‘Г°Г ГЎГ®ГІГ ГІГј ГЇГҐГ°ГҐГµГ®Г¤Г®Г¬
     void fire(const std::string& name)
     {
         const auto it = findTransition(name);
@@ -130,7 +151,7 @@ public:
     }
 
 
-    // Получить доступные переходы
+    // ГЏГ®Г«ГіГ·ГЁГІГј Г¤Г®Г±ГІГіГЇГ­Г»ГҐ ГЇГҐГ°ГҐГµГ®Г¤Г»
     std::vector<std::string> getEnabledTransitions() const
     {
         std::vector<std::string> result;
@@ -145,14 +166,14 @@ public:
     }
 
 
-    // Есть ли доступные переходы?
+    // Г…Г±ГІГј Г«ГЁ Г¤Г®Г±ГІГіГЇГ­Г»ГҐ ГЇГҐГ°ГҐГµГ®Г¤Г»?
     bool hasEnabledTransitions() const
     {
         return !getEnabledTransitions().empty();
     }
 
 
-    // Количество фишек в позиции
+    // ГЉГ®Г«ГЁГ·ГҐГ±ГІГўГ® ГґГЁГёГҐГЄ Гў ГЇГ®Г§ГЁГ¶ГЁГЁ
     int tokens(const std::string& place) const
     {
         const auto it = marking.find(place);
@@ -166,7 +187,7 @@ public:
     }
 
 
-    // Вывести маркировку
+    // Г‚Г»ГўГҐГ±ГІГЁ Г¬Г Г°ГЄГЁГ°Г®ГўГЄГі
     void printMarking() const
     {
         std::cout << "\nCurrent marking:\n";
@@ -183,7 +204,7 @@ public:
     }
 
 
-    // Вывести доступные переходы
+    // Г‚Г»ГўГҐГ±ГІГЁ Г¤Г®Г±ГІГіГЇГ­Г»ГҐ ГЇГҐГ°ГҐГµГ®Г¤Г»
     void printEnabledTransitions() const
     {
         const auto enabled = getEnabledTransitions();
