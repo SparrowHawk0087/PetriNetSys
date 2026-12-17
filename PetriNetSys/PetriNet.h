@@ -1,4 +1,4 @@
-#pragma once
+﻿#pragma once
 
 #include <algorithm>
 #include <iostream>
@@ -25,7 +25,7 @@ private:
     std::vector<Transition> transitions;
 
 
-    // Íàéòè ïåðåõîä ïî èìåíè
+    // Найти переход по имени
     auto findTransition(const std::string& name)
     {
         return std::find_if(
@@ -71,7 +71,7 @@ private:
 
 public:
 
-    // Äîáàâèòü ïîçèöèþ
+    // Добавить позицию
     void addPlace(const std::string& name, int tokens = 0)
     {
         if (marking.contains(name))
@@ -88,7 +88,7 @@ public:
     }
 
 
-    // Äîáàâèòü ïåðåõîä
+    // Добавить переход
     void addTransition(
         const std::string& name,
         const Marking& input,
@@ -106,7 +106,7 @@ public:
     }
 
 
-    // Ìîæåò ëè ïåðåõîä ñðàáîòàòü?
+    // Может ли переход сработать?
     bool canFire(const std::string& name) const
     {
         const auto it = findTransition(name);
@@ -128,7 +128,7 @@ public:
     }
 
 
-    // Ñðàáîòàòü ïåðåõîäîì
+    // Сработать переходом
     void fire(const std::string& name)
     {
         const auto it = findTransition(name);
@@ -151,7 +151,7 @@ public:
     }
 
 
-    // Ïîëó÷èòü äîñòóïíûå ïåðåõîäû
+    // Получить доступные переходы
     std::vector<std::string> getEnabledTransitions() const
     {
         std::vector<std::string> result;
@@ -166,14 +166,14 @@ public:
     }
 
 
-    // Åñòü ëè äîñòóïíûå ïåðåõîäû?
+    // Есть ли доступные переходы?
     bool hasEnabledTransitions() const
     {
         return !getEnabledTransitions().empty();
     }
 
 
-    // Êîëè÷åñòâî ôèøåê â ïîçèöèè
+    // Количество фишек в позиции
     int tokens(const std::string& place) const
     {
         const auto it = marking.find(place);
@@ -187,7 +187,7 @@ public:
     }
 
 
-    // Âûâåñòè ìàðêèðîâêó
+    // Вывести маркировку
     void printMarking() const
     {
         std::cout << "\nCurrent marking:\n";
@@ -204,7 +204,7 @@ public:
     }
 
 
-    // Âûâåñòè äîñòóïíûå ïåðåõîäû
+    // Вывести доступные переходы
     void printEnabledTransitions() const
     {
         const auto enabled = getEnabledTransitions();
