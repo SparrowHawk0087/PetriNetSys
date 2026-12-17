@@ -92,7 +92,7 @@ void normalSimulation()
             << enabled.front()
             << '\n';
 
-        net.fire(enabled.front());
+        net.fireTransition(enabled.front());
     }
 
     net.printMarking();
@@ -112,7 +112,7 @@ void deadlockSimulation()
         const std::string transition =
             "TakeLeft" + std::to_string(i);
 
-        net.fire(transition);
+        net.fireTransition(transition);
 
         std::cout
             << "Philosopher "
@@ -130,9 +130,9 @@ void deadlockSimulation()
         const std::string transition =
             "TakeRight" + std::to_string(i);
 
-        if (net.canFire(transition))
+        if (net.isTransitionEnabled(transition))
         {
-            net.fire(transition);
+            net.fireTransition(transition);
             std::cout
                 << "Philosopher "
                 << i

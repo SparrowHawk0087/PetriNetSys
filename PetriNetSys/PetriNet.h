@@ -52,7 +52,7 @@ private:
 
 
     // Validate transition positions and arc weights
-    void validateArcs(const Marking& arcs) const
+    void validateTransitionArcs(const Marking& arcs) const
     {
         for (const auto& [place, weight] : arcs)
         {
@@ -99,15 +99,15 @@ public:
                 "Transition already exists: " + name
             );
 
-        validateArcs(input);
-        validateArcs(output);
+        validateTransitionArcs(input);
+        validateTransitionArcs(output);
 
         transitions.push_back({ name, input, output });
     }
 
 
     // Может ли переход сработать?
-    bool canFire(const std::string& name) const
+    bool isTransitionEnabled(const std::string& name) const
     {
         const auto it = findTransition(name);
 
@@ -129,7 +129,7 @@ public:
 
 
     // Сработать переходом
-    void fire(const std::string& name)
+    void fireTransition(const std::string& name)
     {
         const auto it = findTransition(name);
 
@@ -138,7 +138,7 @@ public:
                 "Transition not found: " + name
             );
 
-        if (!canFire(name))
+        if (!isTransitionEnabled(name))
             throw std::runtime_error(
                 "Transition cannot fire: " + name
             );
@@ -158,7 +158,7 @@ public:
 
         for (const auto& transition : transitions)
         {
-            if (canFire(transition.name))
+            if (isTransitionEnabled(transition.name))
                 result.push_back(transition.name);
         }
 
@@ -174,7 +174,7 @@ public:
 
 
     // Количество фишек в позиции
-    int tokens(const std::string& place) const
+    int getTokenCount(const std::string& place) const
     {
         const auto it = marking.find(place);
 
